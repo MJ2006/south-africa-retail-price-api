@@ -1,0 +1,146 @@
+# South Africa Retail & Grocery Price API (PriceView)
+
+Real-time South African retail, electronics, pharmacy, and grocery price comparison REST API. Query live ZAR prices, specials, 3-for-2 promotions, price history, and barcodes across **13 major South African retailers** through one unified JSON API.
+
+* **Interactive Docs & Sandbox Tester:** https://priceview.co.za/developer/connect
+* **Claim R50.00 Free API Credit (500 live product lookups):** https://priceview.co.za/register
+* **OpenAPI 3.0 Spec:** https://priceview.co.za/openapi.json
+
+---
+
+## Supported South African Retailers
+
+| Vertical | Retailer | Store Slug (`store=`) |
+| --- | --- | --- |
+| General & Tech | Takealot | `takealot` |
+| General & Tech | Amazon South Africa | `amazon-sa` |
+| Fashion & Home | Bash | `bash` |
+| Fashion | Superbalist | `superbalist` |
+| PC & Gaming | Evetech | `evetech` |
+| Tech & Appliances | Incredible Connection | `incredible` |
+| Electronics & Home | HiFi Corp | `hificorp` |
+| Pharmacy & Health | Clicks | `clicks` |
+| Pharmacy & Health | Dis-Chem | `dischem` |
+| Grocery & Food | Checkers | `checkers` |
+| Grocery & Food | Pick n Pay | `pnp` |
+| Grocery & Food | Shoprite | `shoprite` |
+| Grocery & Food | SPAR | `spar` |
+
+---
+
+## Base URLs & Authentication
+
+* **Primary Base URL:** `https://priceview.co.za/api/v1`
+* **Dedicated API Domain:** `https://api.priceview.co.za/v1`
+
+Pass your API key via the `Authorization` header:
+
+```http
+Authorization: Bearer pv_test_YOUR_SANDBOX_KEY
+Accept: application/json
+```
+
+### Environments & Pricing (ZAR)
+
+* **Sandbox (`pv_test_...`):** Free (`R 0.00` balance deduction). Limited to `per_page=3`, pages 1 to 3, 15 requests/min, 100 requests/day.
+* **Live (`pv_live_...`):** Every new account starts with **R 50.00 free starter credit**. Metered at **R 0.10 per product** returned (`R 0.25` for live upstream price sync). Up to 120 requests/min.
+
+Every response includes billing headers:
+* `X-PriceView-Mode`: `sandbox` or `live`
+* `X-PriceView-Cost-ZAR`: exact ZAR charged for the call
+* `X-PriceView-Balance-ZAR`: remaining wallet balance
+
+---
+
+## Endpoints
+
+| Method | Endpoint | Billing | Description |
+| --- | --- | --- | --- |
+| `GET` | `/status` | Free | Service health check and live ZAR pricing schedule |
+| `GET` | `/usage` | Free | Current ZAR wallet balance, spend totals, and key status |
+| `GET` | `/stores` | R 0.10 / call | Active retailers, product counts, and supported categories |
+| `GET` | `/search` | R 0.10 / product | Fast instant lookup (`q`, `type=all\|products\|food`, `limit`) |
+| `GET` | `/products` | R 0.10 / product | Paginated retail catalog (`q`, `category`, `store`, `compared_only`, `per_page`, `page`) |
+| `GET` | `/food` | R 0.10 / product | Grocery prices across Checkers, Pick n Pay, Shoprite, SPAR (`q`, `store`, `category`, `specials_only`, `per_page`, `page`) |
+| `GET` | `/specials` | R 0.10 / product | Verified specials, price drops, and 3-for-2 promotions (`type`, `store`, `q`, `per_page`, `page`) |
+| `GET` | `/products/{product}` | R 0.10 / product | Full product specs, all retailer offers, savings, and price history series |
+| `POST` | `/products/{product}/sync` | R 0.25 / sync | Live-refresh prices and promos across tracked stores (dry-run in sandbox) |
+
+---
+
+## Quick Start Examples
+
+### cURL
+
+Compare grocery prices for `milk` across Checkers, Pick n Pay, Shoprite, and SPAR:
+
+```bash
+curl -X GET "https://priceview.co.za/api/v1/food?q=milk&per_page=3" \
+  -H "Authorization: Bearer pv_test_YOUR_SANDBOX_KEY" \
+  -H "Accept: application/json"
+```
+
+Compare electronics prices for `iphone` across Takealot, Amazon SA, and Incredible:
+
+```bash
+curl -X GET "https://priceview.co.za/api/v1/products?q=iphone&compared_only=1&per_page=3" \
+  -H "Authorization: Bearer pv_test_YOUR_SANDBOX_KEY" \
+  -H "Accept: application/json"
+```
+
+### Python (`examples/python_example.py`)
+
+```python
+import os
+import requests
+
+API_KEY = os.getenv("PRICEVIEW_API_KEY", "pv_test_YOUR_SANDBOX_KEY")
+BASE_URL = "https://priceview.co.za/api/v1"
+
+res = requests.get(
+    f"{BASE_URL}/food",
+    params={"q": "milk", "per_page": 3},
+    headers={"Authorization": f"Bearer {API_KEY}", "Accept": "application/json"},
+    timeout=15,
+)
+res.raise_for_status()
+print("Cost ZAR:", res.headers.get("X-PriceView-Cost-ZAR"))
+print("Balance ZAR:", res.headers.get("X-PriceView-Balance-ZAR"))
+
+for item in res.json().get("data", []):
+    print(item["title"], "-> Lowest: R", item["lowest_price"])
+```
+
+### JavaScript / Node.js (`examples/node_example.mjs`)
+
+```javascript
+const apiKey = process.env.PRICEVIEW_API_KEY || "pv_test_YOUR_SANDBOX_KEY";
+const res = await fetch("https://priceview.co.za/api/v1/products?q=samsung&per_page=3", {
+  headers: {
+    Authorization: `Bearer ${apiKey}`,
+    Accept: "application/json",
+  },
+});
+
+const json = await res.json();
+console.log("Balance ZAR:", res.headers.get("X-PriceView-Balance-ZAR"));
+console.log(json.data);
+```
+
+### PHP (`examples/php_example.php`)
+
+See [examples/php_example.php](examples/php_example.php) for a ready-to-run PHP cURL script.
+
+---
+
+## Import into Postman / RapidAPI / AI Agents
+
+Import [`openapi.json`](openapi.json) directly or point your tool at:
+
+```
+https://priceview.co.za/openapi.json
+```
+
+## License
+
+MIT

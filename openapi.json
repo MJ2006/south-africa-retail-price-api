@@ -1,0 +1,194 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "PriceView South Africa Retail & Grocery Price API",
+    "version": "1.0.0",
+    "description": "Real-time South African retail, pharmacy, and grocery price comparison REST API across Takealot, Amazon SA, Checkers, Pick n Pay, Shoprite, SPAR, Clicks, Dis-Chem, Bash, Superbalist, Evetech, Incredible Connection, and HiFi Corp.",
+    "contact": {
+      "name": "PriceView Developer Portal",
+      "url": "https://priceview.co.za/developer/connect"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://priceview.co.za/api/v1",
+      "description": "Primary Production API"
+    },
+    {
+      "url": "https://api.priceview.co.za/v1",
+      "description": "Dedicated API Subdomain"
+    }
+  ],
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "API Key (pv_test_... or pv_live_...)",
+        "description": "Use pv_test_... for free Sandbox access or pv_live_... for Live ZAR-metered access."
+      }
+    },
+    "schemas": {
+      "Offer": {
+        "type": "object",
+        "properties": {
+          "store_name": { "type": "string", "example": "Checkers" },
+          "store_slug": { "type": "string", "example": "checkers" },
+          "store_logo_url": { "type": "string", "nullable": true },
+          "current_price": { "type": "number", "format": "float", "example": 34.99 },
+          "original_price": { "type": "number", "format": "float", "nullable": true, "example": 42.99 },
+          "discount_percentage": { "type": "number", "format": "float", "nullable": true, "example": 18.6 },
+          "is_on_sale": { "type": "boolean" },
+          "has_three_for_two": { "type": "boolean" },
+          "in_stock": { "type": "boolean" },
+          "stock_status": { "type": "string", "example": "In Stock" },
+          "url": { "type": "string", "format": "uri" },
+          "last_scraped_at": { "type": "string", "format": "date-time", "nullable": true }
+        }
+      },
+      "Product": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1024 },
+          "slug": { "type": "string" },
+          "title": { "type": "string" },
+          "brand": { "type": "string", "nullable": true },
+          "category": { "type": "string", "nullable": true },
+          "image_url": { "type": "string", "nullable": true },
+          "lowest_price": { "type": "number", "format": "float", "nullable": true },
+          "highest_price": { "type": "number", "format": "float", "nullable": true },
+          "max_savings": { "type": "number", "format": "float" },
+          "currency": { "type": "string", "example": "ZAR" },
+          "offers": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Offer" }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/status": {
+      "get": {
+        "summary": "API health check and live ZAR pricing schedule (Free)",
+        "operationId": "getStatus",
+        "responses": {
+          "200": { "description": "Service status, sandbox limits, and endpoint pricing in ZAR" }
+        }
+      }
+    },
+    "/usage": {
+      "get": {
+        "summary": "Wallet balance, spend totals, and key status (Free)",
+        "operationId": "getUsage",
+        "responses": {
+          "200": { "description": "Developer ZAR wallet balance and usage metrics" }
+        }
+      }
+    },
+    "/stores": {
+      "get": {
+        "summary": "List active South African retailers, categories, and price competitiveness stats",
+        "operationId": "getStores",
+        "responses": {
+          "200": { "description": "Active retailers, product counts, retail and food categories" }
+        }
+      }
+    },
+    "/search": {
+      "get": {
+        "summary": "Fast instant product lookup across retail and grocery stores",
+        "operationId": "searchProducts",
+        "parameters": [
+          { "name": "q", "in": "query", "required": true, "schema": { "type": "string" }, "description": "Search query (e.g. iphone, milk, airfryer)" },
+          { "name": "type", "in": "query", "schema": { "type": "string", "enum": ["all", "products", "food"], "default": "all" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 25 } }
+        ],
+        "responses": {
+          "200": { "description": "Matching products with offers and search predictions" }
+        }
+      }
+    },
+    "/products": {
+      "get": {
+        "summary": "Paginated retail catalog with multi-store price comparisons",
+        "operationId": "listProducts",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" } },
+          { "name": "category", "in": "query", "schema": { "type": "string" } },
+          { "name": "store", "in": "query", "schema": { "type": "string" }, "description": "Retailer slug e.g. takealot, amazon-sa, bash, clicks, dischem, evetech, incredible, hificorp" },
+          { "name": "compared_only", "in": "query", "schema": { "type": "boolean" }, "description": "Only return products matched across 2 or more stores" },
+          { "name": "per_page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 40 } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1 } }
+        ],
+        "responses": {
+          "200": { "description": "Paginated product list with store offers" }
+        }
+      }
+    },
+    "/food": {
+      "get": {
+        "summary": "Grocery price comparison across Checkers, Pick n Pay, Shoprite, and SPAR",
+        "operationId": "listFood",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" } },
+          { "name": "store", "in": "query", "schema": { "type": "string", "enum": ["checkers", "pnp", "shoprite", "spar"] } },
+          { "name": "category", "in": "query", "schema": { "type": "string" } },
+          { "name": "specials_only", "in": "query", "schema": { "type": "boolean" } },
+          { "name": "per_page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 40 } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1 } }
+        ],
+        "responses": {
+          "200": { "description": "Paginated grocery items with supermarket offers" }
+        }
+      }
+    },
+    "/specials": {
+      "get": {
+        "summary": "Verified active specials, discounts, and 3-for-2 promotions",
+        "operationId": "listSpecials",
+        "parameters": [
+          { "name": "type", "in": "query", "schema": { "type": "string", "enum": ["all", "products", "food"], "default": "all" } },
+          { "name": "store", "in": "query", "schema": { "type": "string" } },
+          { "name": "q", "in": "query", "schema": { "type": "string" } },
+          { "name": "per_page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 40 } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1 } }
+        ],
+        "responses": {
+          "200": { "description": "Products currently on verified special or 3-for-2 promotion" }
+        }
+      }
+    },
+    "/products/{product}": {
+      "get": {
+        "summary": "Full product specs, verified retailer offers, savings, and price history",
+        "operationId": "getProduct",
+        "parameters": [
+          { "name": "product", "in": "path", "required": true, "schema": { "type": "string" }, "description": "Product ID or slug" }
+        ],
+        "responses": {
+          "200": { "description": "Detailed product payload with offers and historical price series" },
+          "404": { "description": "Product not found" }
+        }
+      }
+    },
+    "/products/{product}/sync": {
+      "post": {
+        "summary": "Live-refresh prices, discounts, and promos across tracked retailers",
+        "operationId": "syncProductPrices",
+        "parameters": [
+          { "name": "product", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "store", "in": "query", "schema": { "type": "string" }, "description": "Optional single store slug to refresh" }
+        ],
+        "responses": {
+          "200": { "description": "Refreshed offers (or dry-run preview when using a sandbox key)" }
+        }
+      }
+    }
+  }
+}
