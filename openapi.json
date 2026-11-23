@@ -3,7 +3,7 @@
   "info": {
     "title": "PriceView South Africa Retail & Grocery Price API",
     "version": "1.0.0",
-    "description": "Real-time South African retail, pharmacy, and grocery price comparison REST API across Takealot, Amazon SA, Checkers, Pick n Pay, Shoprite, SPAR, Clicks, Dis-Chem, Bash, Superbalist, Evetech, Incredible Connection, and HiFi Corp.",
+    "description": "Real-time South African retail, pharmacy, and grocery price comparison REST API across Takealot, Amazon SA, Checkers, Pick n Pay, Shoprite, SPAR, Clicks, Dis-Chem, Bash, Superbalist, Evetech, and HiFi Corp.",
     "contact": {
       "name": "PriceView Developer Portal",
       "url": "https://priceview.co.za/developer/connect"
@@ -47,8 +47,7 @@
           "has_three_for_two": { "type": "boolean" },
           "in_stock": { "type": "boolean" },
           "stock_status": { "type": "string", "example": "In Stock" },
-          "url": { "type": "string", "format": "uri" },
-          "last_scraped_at": { "type": "string", "format": "date-time", "nullable": true }
+          "url": { "type": "string", "format": "uri" }
         }
       },
       "Product": {
@@ -121,7 +120,7 @@
         "parameters": [
           { "name": "q", "in": "query", "schema": { "type": "string" } },
           { "name": "category", "in": "query", "schema": { "type": "string" } },
-          { "name": "store", "in": "query", "schema": { "type": "string" }, "description": "Retailer slug e.g. takealot, amazon-sa, bash, clicks, dischem, evetech, incredible, hificorp" },
+          { "name": "store", "in": "query", "schema": { "type": "string" }, "description": "Retailer slug e.g. takealot, amazon-sa, bash, clicks, dischem, evetech, hificorp" },
           { "name": "compared_only", "in": "query", "schema": { "type": "boolean" }, "description": "Only return products matched across 2 or more stores" },
           { "name": "per_page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 40 } },
           { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1 } }

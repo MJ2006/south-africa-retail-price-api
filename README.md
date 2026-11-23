@@ -17,7 +17,7 @@ Real-time South African retail, electronics, pharmacy, and grocery price compari
 | Fashion & Home | Bash | `bash` |
 | Fashion | Superbalist | `superbalist` |
 | PC & Gaming | Evetech | `evetech` |
-| Tech & Appliances | Incredible Connection | `incredible` |
+| Refurbished Tech | Revibe | `revibe` |
 | Electronics & Home | HiFi Corp | `hificorp` |
 | Pharmacy & Health | Clicks | `clicks` |
 | Pharmacy & Health | Dis-Chem | `dischem` |
@@ -42,7 +42,7 @@ Accept: application/json
 
 ### Environments & Pricing (ZAR)
 
-* **Sandbox (`pv_test_...`):** Free (`R 0.00` balance deduction). Limited to `per_page=3`, pages 1 to 3, 15 requests/min, 100 requests/day.
+* **Sandbox (`pv_test_...`):** Free (`R 0.00` balance deduction). Fixed 1-item sample response, page 1 only, 15 requests/min, 100 requests/day.
 * **Live (`pv_live_...`):** Every new account starts with **R 50.00 free starter credit**. Metered at **R 0.10 per product** returned (`R 0.25` for live upstream price sync). Up to 120 requests/min.
 
 Every response includes billing headers:
@@ -80,7 +80,7 @@ curl -X GET "https://priceview.co.za/api/v1/food?q=milk&per_page=3" \
   -H "Accept: application/json"
 ```
 
-Compare electronics prices for `iphone` across Takealot, Amazon SA, and Incredible:
+Compare electronics prices for `iphone` across Takealot, Amazon SA, and HiFi Corp:
 
 ```bash
 curl -X GET "https://priceview.co.za/api/v1/products?q=iphone&compared_only=1&per_page=3" \
