@@ -176,6 +176,20 @@
         }
       }
     },
+    "/barcode/{code}": {
+      "get": {
+        "summary": "Look up a product by EAN/UPC/GTIN barcode with multi-store prices and price history",
+        "operationId": "lookupBarcode",
+        "parameters": [
+          { "name": "code", "in": "path", "required": true, "schema": { "type": "string" }, "description": "8 to 14 digit EAN, UPC, or GTIN barcode" }
+        ],
+        "responses": {
+          "200": { "description": "Matched product payload with multi-store offers and price history (R 0.10 / product)" },
+          "404": { "description": "No product found for barcode (R 0.00 charged)" },
+          "422": { "description": "Invalid barcode format (R 0.00 charged)" }
+        }
+      }
+    },
     "/products/{product}/sync": {
       "post": {
         "summary": "Live-refresh prices, discounts, and promos across tracked retailers",

@@ -64,6 +64,7 @@ Every response includes billing headers:
 | `GET` | `/food` | R 0.10 / product | Grocery prices across Checkers, Pick n Pay, Shoprite, SPAR (`q`, `store`, `category`, `specials_only`, `per_page`, `page`) |
 | `GET` | `/specials` | R 0.10 / product | Verified specials, price drops, and 3-for-2 promotions (`type`, `store`, `q`, `per_page`, `page`) |
 | `GET` | `/products/{product}` | R 0.10 / product | Full product specs, all retailer offers, savings, and price history series |
+| `GET` | `/barcode/{code}` | R 0.10 / product | Look up a product by 8 to 14 digit EAN/UPC/GTIN barcode (`R 0.00` on 404) |
 | `POST` | `/products/{product}/sync` | R 0.25 / sync | Live-refresh prices and promos across tracked stores (dry-run in sandbox) |
 
 ---
