@@ -92,7 +92,7 @@
     },
     "/stores": {
       "get": {
-        "summary": "List active South African retailers, categories, and price competitiveness stats",
+        "summary": "List active South African retailers, categories, and price competitiveness stats (Free)",
         "operationId": "getStores",
         "responses": {
           "200": { "description": "Active retailers, product counts, retail and food categories" }
@@ -184,7 +184,7 @@
           { "name": "code", "in": "path", "required": true, "schema": { "type": "string" }, "description": "8 to 14 digit EAN, UPC, or GTIN barcode" }
         ],
         "responses": {
-          "200": { "description": "Matched product payload with multi-store offers and price history (R 0.10 / product)" },
+          "200": { "description": "Matched product payload with multi-store offers and price history (R 0.05 / lookup)" },
           "404": { "description": "No product found for barcode (R 0.00 charged)" },
           "422": { "description": "Invalid barcode format (R 0.00 charged)" }
         }

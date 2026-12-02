@@ -3,7 +3,7 @@
 Real-time South African retail, electronics, pharmacy, and grocery price comparison REST API. Query live ZAR prices, specials, 3-for-2 promotions, price history, and barcodes across **13 major South African retailers** through one unified JSON API.
 
 * **Interactive Docs & Sandbox Tester:** https://priceview.co.za/developer/connect
-* **Claim R50.00 Free API Credit (500 live product lookups):** https://priceview.co.za/register
+* **Claim R50.00 Free API Credit (up to 5,000 live products):** https://priceview.co.za/register
 * **OpenAPI 3.0 Spec:** https://priceview.co.za/openapi.json
 
 ---
@@ -43,7 +43,7 @@ Accept: application/json
 ### Environments & Pricing (ZAR)
 
 * **Sandbox (`pv_test_...`):** Free (`R 0.00` balance deduction). Fixed 1-item sample response, page 1 only, 15 requests/min, 100 requests/day.
-* **Live (`pv_live_...`):** Every new account starts with **R 50.00 free starter credit**. Metered at **R 0.10 per product** returned (`R 0.25` for live upstream price sync). Up to 120 requests/min.
+* **Live (`pv_live_...`):** Every new account starts with **R 50.00 free starter credit**. Metered at **R 0.01 per product** on catalog/search/food/specials, **R 0.02 per lookup** on product detail and store locations, **R 0.05 per lookup** on barcodes, and **R 0.15** for live upstream price sync (`/status`, `/usage`, and `/stores` are free). Up to 120 requests/min.
 
 Every response includes billing headers:
 * `X-PriceView-Mode`: `sandbox` or `live`
@@ -58,14 +58,15 @@ Every response includes billing headers:
 | --- | --- | --- | --- |
 | `GET` | `/status` | Free | Service health check and live ZAR pricing schedule |
 | `GET` | `/usage` | Free | Current ZAR wallet balance, spend totals, and key status |
-| `GET` | `/stores` | R 0.10 / call | Active retailers, product counts, and supported categories |
-| `GET` | `/search` | R 0.10 / product | Fast instant lookup (`q`, `type=all\|products\|food`, `limit`) |
-| `GET` | `/products` | R 0.10 / product | Paginated retail catalog (`q`, `category`, `store`, `compared_only`, `per_page`, `page`) |
-| `GET` | `/food` | R 0.10 / product | Grocery prices across Checkers, Pick n Pay, Shoprite, SPAR (`q`, `store`, `category`, `specials_only`, `per_page`, `page`) |
-| `GET` | `/specials` | R 0.10 / product | Verified specials, price drops, and 3-for-2 promotions (`type`, `store`, `q`, `per_page`, `page`) |
-| `GET` | `/products/{product}` | R 0.10 / product | Full product specs, all retailer offers, savings, and price history series |
-| `GET` | `/barcode/{code}` | R 0.10 / product | Look up a product by 8 to 14 digit EAN/UPC/GTIN barcode (`R 0.00` on 404) |
-| `POST` | `/products/{product}/sync` | R 0.25 / sync | Live-refresh prices and promos across tracked stores (dry-run in sandbox) |
+| `GET` | `/stores` | Free | Active retailers, product counts, and supported categories |
+| `GET` | `/store-locations` | R 0.02 / call | Physical grocery chain branches and independent stores by city, brand, or GPS radius |
+| `GET` | `/search` | R 0.01 / product | Fast instant lookup (`q`, `type=all\|products\|food`, `limit`) |
+| `GET` | `/products` | R 0.01 / product | Paginated retail catalog (`q`, `category`, `store`, `compared_only`, `per_page`, `page`) |
+| `GET` | `/food` | R 0.01 / product | Grocery prices across Checkers, Pick n Pay, Shoprite, SPAR (`q`, `store`, `category`, `specials_only`, `per_page`, `page`) |
+| `GET` | `/specials` | R 0.01 / product | Verified specials, price drops, and 3-for-2 promotions (`type`, `store`, `q`, `per_page`, `page`) |
+| `GET` | `/products/{product}` | R 0.02 / lookup | Full product specs, all retailer offers, savings, and price history series |
+| `GET` | `/barcode/{code}` | R 0.05 / lookup | Look up a product by 8 to 14 digit EAN/UPC/GTIN barcode (`R 0.00` on 404) |
+| `POST` | `/products/{product}/sync` | R 0.15 / sync | Live-refresh prices and promos across tracked stores (dry-run in sandbox) |
 
 ---
 
