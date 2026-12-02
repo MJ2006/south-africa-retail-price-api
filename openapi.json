@@ -99,6 +99,25 @@
         }
       }
     },
+    "/stores/{store}/products": {
+      "get": {
+        "summary": "Search and browse products belonging to a specific retail or grocery store",
+        "operationId": "listStoreProducts",
+        "parameters": [
+          { "name": "store", "in": "path", "required": true, "schema": { "type": "string" }, "description": "Retail or grocery store slug (e.g. takealot, checkers, pnp, clicks, amazon-sa)" },
+          { "name": "q", "in": "query", "schema": { "type": "string" }, "description": "Optional search keyword within that store" },
+          { "name": "category", "in": "query", "schema": { "type": "string" } },
+          { "name": "specials_only", "in": "query", "schema": { "type": "boolean" } },
+          { "name": "in_stock", "in": "query", "schema": { "type": "boolean" } },
+          { "name": "per_page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 40 } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1 } }
+        ],
+        "responses": {
+          "200": { "description": "Paginated products for the requested store (R 0.01 / product)" },
+          "404": { "description": "Store not found (R 0.00 charged)" }
+        }
+      }
+    },
     "/search": {
       "get": {
         "summary": "Fast instant product lookup across retail and grocery stores",
@@ -106,6 +125,7 @@
         "parameters": [
           { "name": "q", "in": "query", "required": true, "schema": { "type": "string" }, "description": "Search query (e.g. iphone, milk, airfryer)" },
           { "name": "type", "in": "query", "schema": { "type": "string", "enum": ["all", "products", "food"], "default": "all" } },
+          { "name": "store", "in": "query", "schema": { "type": "string" }, "description": "Optional store slug to filter results (e.g. takealot, checkers, pnp)" },
           { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 25 } }
         ],
         "responses": {

@@ -59,8 +59,9 @@ Every response includes billing headers:
 | `GET` | `/status` | Free | Service health check and live ZAR pricing schedule |
 | `GET` | `/usage` | Free | Current ZAR wallet balance, spend totals, and key status |
 | `GET` | `/stores` | Free | Active retailers, product counts, and supported categories |
+| `GET` | `/stores/{store}/products` | R 0.01 / product | Search and browse products for a specific retail or grocery store (`q`, `category`, `specials_only`, `in_stock`, `per_page`, `page`) |
 | `GET` | `/store-locations` | R 0.02 / call | Physical grocery chain branches and independent stores by city, brand, or GPS radius |
-| `GET` | `/search` | R 0.01 / product | Fast instant lookup (`q`, `type=all\|products\|food`, `limit`) |
+| `GET` | `/search` | R 0.01 / product | Fast instant lookup (`q`, `type=all\|products\|food`, `store`, `limit`) |
 | `GET` | `/products` | R 0.01 / product | Paginated retail catalog (`q`, `category`, `store`, `compared_only`, `per_page`, `page`) |
 | `GET` | `/food` | R 0.01 / product | Grocery prices across Checkers, Pick n Pay, Shoprite, SPAR (`q`, `store`, `category`, `specials_only`, `per_page`, `page`) |
 | `GET` | `/specials` | R 0.01 / product | Verified specials, price drops, and 3-for-2 promotions (`type`, `store`, `q`, `per_page`, `page`) |
