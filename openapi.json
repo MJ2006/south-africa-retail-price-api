@@ -45,6 +45,12 @@
           "discount_percentage": { "type": "number", "format": "float", "nullable": true, "example": 18.6 },
           "is_on_sale": { "type": "boolean" },
           "has_three_for_two": { "type": "boolean" },
+          "promo_type": { "type": "string", "nullable": true, "example": "multi_buy", "description": "Standardized promotion type (three_for_two, two_for_one, multi_buy, price_drop)" },
+          "promo_label": { "type": "string", "nullable": true, "example": "2 for R50" },
+          "promo_min_qty": { "type": "integer", "nullable": true, "example": 2 },
+          "promo_bundle_price": { "type": "number", "format": "float", "nullable": true, "example": 50.0 },
+          "promo_breakdown": { "type": "string", "nullable": true, "example": "2 for R 50.00 (R 25.00 ea)" },
+          "promo_ends_at": { "type": "string", "format": "date-time", "nullable": true },
           "in_stock": { "type": "boolean" },
           "stock_status": { "type": "string", "example": "In Stock" },
           "url": { "type": "string", "format": "uri" }
