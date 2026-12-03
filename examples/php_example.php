@@ -8,7 +8,7 @@
  */
 
 $apiKey = getenv('PRICEVIEW_API_KEY') ?: 'pv_test_YOUR_SANDBOX_KEY';
-$endpoint = 'https://priceview.co.za/api/v1/food?q=milk&per_page=3';
+$endpoint = 'https://api.priceview.co.za/v1/food?q=milk&per_page=3';
 
 $ch = curl_init($endpoint);
 curl_setopt_array($ch, [

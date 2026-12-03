@@ -6,7 +6,7 @@
  */
 
 const API_KEY = process.env.PRICEVIEW_API_KEY || "pv_test_YOUR_SANDBOX_KEY";
-const BASE_URL = "https://priceview.co.za/api/v1";
+const BASE_URL = "https://api.priceview.co.za/v1";
 
 async function queryEndpoint(path, params = {}) {
   const url = new URL(`${BASE_URL}${path}`);

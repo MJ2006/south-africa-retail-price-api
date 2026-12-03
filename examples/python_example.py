@@ -9,7 +9,7 @@ import os
 import requests
 
 API_KEY = os.getenv("PRICEVIEW_API_KEY", "pv_test_YOUR_SANDBOX_KEY")
-BASE_URL = "https://priceview.co.za/api/v1"
+BASE_URL = "https://api.priceview.co.za/v1"
 HEADERS = {
     "Authorization": f"Bearer {API_KEY}",
     "Accept": "application/json",

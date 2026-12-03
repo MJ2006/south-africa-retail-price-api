@@ -28,10 +28,9 @@ Real-time South African retail, electronics, pharmacy, and grocery price compari
 
 ---
 
-## Base URLs & Authentication
+## Base URL & Authentication
 
-* **Primary Base URL:** `https://priceview.co.za/api/v1`
-* **Dedicated API Domain:** `https://api.priceview.co.za/v1`
+* **Base URL:** `https://api.priceview.co.za/v1`
 
 Pass your API key via the `Authorization` header:
 
@@ -78,7 +77,7 @@ Every response includes billing headers:
 Compare grocery prices for `milk` across Checkers, Pick n Pay, Shoprite, and SPAR:
 
 ```bash
-curl -X GET "https://priceview.co.za/api/v1/food?q=milk&per_page=3" \
+curl -X GET "https://api.priceview.co.za/v1/food?q=milk&per_page=3" \
   -H "Authorization: Bearer pv_test_YOUR_SANDBOX_KEY" \
   -H "Accept: application/json"
 ```
@@ -86,7 +85,7 @@ curl -X GET "https://priceview.co.za/api/v1/food?q=milk&per_page=3" \
 Compare electronics prices for `iphone` across Takealot, Amazon SA, and HiFi Corp:
 
 ```bash
-curl -X GET "https://priceview.co.za/api/v1/products?q=iphone&compared_only=1&per_page=3" \
+curl -X GET "https://api.priceview.co.za/v1/products?q=iphone&compared_only=1&per_page=3" \
   -H "Authorization: Bearer pv_test_YOUR_SANDBOX_KEY" \
   -H "Accept: application/json"
 ```
@@ -98,7 +97,7 @@ import os
 import requests
 
 API_KEY = os.getenv("PRICEVIEW_API_KEY", "pv_test_YOUR_SANDBOX_KEY")
-BASE_URL = "https://priceview.co.za/api/v1"
+BASE_URL = "https://api.priceview.co.za/v1"
 
 res = requests.get(
     f"{BASE_URL}/food",
@@ -118,7 +117,7 @@ for item in res.json().get("data", []):
 
 ```javascript
 const apiKey = process.env.PRICEVIEW_API_KEY || "pv_test_YOUR_SANDBOX_KEY";
-const res = await fetch("https://priceview.co.za/api/v1/products?q=samsung&per_page=3", {
+const res = await fetch("https://api.priceview.co.za/v1/products?q=samsung&per_page=3", {
   headers: {
     Authorization: `Bearer ${apiKey}`,
     Accept: "application/json",

@@ -11,12 +11,8 @@
   },
   "servers": [
     {
-      "url": "https://priceview.co.za/api/v1",
-      "description": "Primary Production API"
-    },
-    {
       "url": "https://api.priceview.co.za/v1",
-      "description": "Dedicated API Subdomain"
+      "description": "Production API"
     }
   ],
   "security": [
