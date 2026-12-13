@@ -1,6 +1,6 @@
 # South Africa Retail & Grocery Price API (PriceView)
 
-Real-time South African retail, electronics, pharmacy, and grocery price comparison REST API. Query live ZAR prices, specials, 3-for-2 promotions, price history, and barcodes across **13 major South African retailers** through one unified JSON API.
+Real-time South African retail, electronics, pharmacy, furniture, fashion, and grocery price comparison REST API. Query live ZAR prices, specials, 3-for-2 promotions, price history, and barcodes across **20 major South African retailers** through one unified JSON API.
 
 * **Interactive Docs & Sandbox Tester:** https://priceview.co.za/developer/connect
 * **Claim R50.00 Free API Credit (up to 5,000 live products):** https://priceview.co.za/register
@@ -25,6 +25,13 @@ Real-time South African retail, electronics, pharmacy, and grocery price compari
 | Grocery & Food | Pick n Pay | `pnp` |
 | Grocery & Food | Shoprite | `shoprite` |
 | Grocery & Food | SPAR | `spar` |
+| Grocery & Food | Woolworths | `woolworths` |
+| Home & Furniture | Mr Price Home | `mrphome` |
+| Home & Furniture | Lewis | `lewis` |
+| Home & Furniture | Bradlows | `bradlows` |
+| Home & Furniture | Decofurn | `decofurn` |
+| Home & Appliances | Fair Price | `fairprice` |
+| Fashion, Cellular & Home | PEP | `pep` |
 
 ---
 
@@ -62,11 +69,11 @@ Every response includes billing headers:
 | `GET` | `/store-locations` | R 0.02 / call | Physical grocery chain branches and independent stores by city, brand, or GPS radius |
 | `GET` | `/search` | R 0.01 / product | Fast instant lookup (`q`, `type=all\|products\|food`, `store`, `limit`) |
 | `GET` | `/products` | R 0.01 / product | Paginated retail catalog (`q`, `category`, `store`, `compared_only`, `per_page`, `page`) |
-| `GET` | `/food` | R 0.01 / product | Grocery prices across Checkers, Pick n Pay, Shoprite, SPAR (`q`, `store`, `category`, `specials_only`, `per_page`, `page`) |
+| `GET` | `/food` | R 0.01 / product | Grocery prices across Checkers, Pick n Pay, Shoprite, SPAR, and Woolworths (`q`, `store`, `category`, `specials_only`, `per_page`, `page`) |
 | `GET` | `/specials` | R 0.01 / product | Verified specials, price drops, and 3-for-2 promotions (`type`, `store`, `q`, `per_page`, `page`) |
 | `GET` | `/products/{product}` | R 0.02 / lookup | Full product specs, all retailer offers, savings, and price history series |
 | `GET` | `/barcode/{code}` | R 0.05 / lookup | Look up a product by 8 to 14 digit EAN/UPC/GTIN barcode (`R 0.00` on 404) |
-| `POST` | `/products/{product}/sync` | R 0.15 / sync | Live-refresh prices and promos across tracked stores (dry-run in sandbox) |
+| `POST` | `/products/{product}/sync` | R 0.15 / sync | Live-refresh prices and promos across tracked stores (dry-run in sandbox; pass `?store={slug}` for faster single-store sync or use a 45s client timeout) |
 
 ---
 

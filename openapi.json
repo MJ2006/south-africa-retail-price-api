@@ -3,7 +3,7 @@
   "info": {
     "title": "PriceView South Africa Retail & Grocery Price API",
     "version": "1.0.0",
-    "description": "Real-time South African retail, pharmacy, and grocery price comparison REST API across Takealot, Amazon SA, Checkers, Pick n Pay, Shoprite, SPAR, Clicks, Dis-Chem, Bash, Superbalist, Evetech, and HiFi Corp.",
+    "description": "Real-time South African retail, pharmacy, furniture, fashion, and grocery price comparison REST API across 20 retailers: Takealot, Amazon SA, Checkers, Pick n Pay, Shoprite, SPAR, Woolworths, Clicks, Dis-Chem, Bash, Superbalist, Evetech, HiFi Corp, Revibe, Mr Price Home, Lewis, Bradlows, Decofurn, Fair Price, and PEP.",
     "contact": {
       "name": "PriceView Developer Portal",
       "url": "https://priceview.co.za/developer/connect"
@@ -120,6 +120,23 @@
         }
       }
     },
+    "/store-locations": {
+      "get": {
+        "summary": "Physical grocery chain branches and independent stores by city, brand, or GPS radius",
+        "operationId": "listStoreLocations",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" }, "description": "Optional city, suburb, or branch name filter" },
+          { "name": "brand", "in": "query", "schema": { "type": "string" }, "description": "Optional retailer brand filter (e.g. checkers, pnp, shoprite, spar, woolworths)" },
+          { "name": "lat", "in": "query", "schema": { "type": "number", "format": "float" }, "description": "Latitude for GPS radius lookup" },
+          { "name": "lng", "in": "query", "schema": { "type": "number", "format": "float" }, "description": "Longitude for GPS radius lookup" },
+          { "name": "radius", "in": "query", "schema": { "type": "number", "format": "float", "default": 25 }, "description": "Search radius in km when lat and lng are provided" },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 80, "default": 25 } }
+        ],
+        "responses": {
+          "200": { "description": "Matching store branch locations (R 0.02 / call)" }
+        }
+      }
+    },
     "/search": {
       "get": {
         "summary": "Fast instant product lookup across retail and grocery stores",
@@ -154,11 +171,11 @@
     },
     "/food": {
       "get": {
-        "summary": "Grocery price comparison across Checkers, Pick n Pay, Shoprite, and SPAR",
+        "summary": "Grocery price comparison across Checkers, Pick n Pay, Shoprite, SPAR, and Woolworths",
         "operationId": "listFood",
         "parameters": [
           { "name": "q", "in": "query", "schema": { "type": "string" } },
-          { "name": "store", "in": "query", "schema": { "type": "string", "enum": ["checkers", "pnp", "shoprite", "spar"] } },
+          { "name": "store", "in": "query", "schema": { "type": "string", "enum": ["checkers", "pnp", "shoprite", "spar", "woolworths"] } },
           { "name": "category", "in": "query", "schema": { "type": "string" } },
           { "name": "specials_only", "in": "query", "schema": { "type": "boolean" } },
           { "name": "per_page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 40 } },
@@ -215,6 +232,7 @@
     "/products/{product}/sync": {
       "post": {
         "summary": "Live-refresh prices, discounts, and promos across tracked retailers",
+        "description": "Refreshes live upstream pricing. For multi-store products this can take 15 to 35 seconds; set a 45s client timeout or pass ?store={slug} to refresh a single retailer faster.",
         "operationId": "syncProductPrices",
         "parameters": [
           { "name": "product", "in": "path", "required": true, "schema": { "type": "string" } },
