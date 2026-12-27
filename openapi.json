@@ -111,11 +111,11 @@
           { "name": "category", "in": "query", "schema": { "type": "string" } },
           { "name": "specials_only", "in": "query", "schema": { "type": "boolean" } },
           { "name": "in_stock", "in": "query", "schema": { "type": "boolean" } },
-          { "name": "per_page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 40 } },
-          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1 } }
+          { "name": "per_page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 25 } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 50 } }
         ],
         "responses": {
-          "200": { "description": "Paginated products for the requested store (R 0.01 / product)" },
+          "200": { "description": "Paginated products for the requested store (R 0.05 / product)" },
           "404": { "description": "Store not found (R 0.00 charged)" }
         }
       }
@@ -133,7 +133,7 @@
           { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 80, "default": 25 } }
         ],
         "responses": {
-          "200": { "description": "Matching store branch locations (R 0.02 / call)" }
+          "200": { "description": "Matching store branch locations (R 0.05 / call)" }
         }
       }
     },
@@ -161,8 +161,8 @@
           { "name": "category", "in": "query", "schema": { "type": "string" } },
           { "name": "store", "in": "query", "schema": { "type": "string" }, "description": "Retailer slug e.g. takealot, amazon-sa, bash, clicks, dischem, evetech, hificorp" },
           { "name": "compared_only", "in": "query", "schema": { "type": "boolean" }, "description": "Only return products matched across 2 or more stores" },
-          { "name": "per_page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 40 } },
-          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1 } }
+          { "name": "per_page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 25 } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 50 } }
         ],
         "responses": {
           "200": { "description": "Paginated product list with store offers" }
@@ -178,8 +178,8 @@
           { "name": "store", "in": "query", "schema": { "type": "string", "enum": ["checkers", "pnp", "shoprite", "spar", "woolworths"] } },
           { "name": "category", "in": "query", "schema": { "type": "string" } },
           { "name": "specials_only", "in": "query", "schema": { "type": "boolean" } },
-          { "name": "per_page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 40 } },
-          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1 } }
+          { "name": "per_page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 25 } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 50 } }
         ],
         "responses": {
           "200": { "description": "Paginated grocery items with supermarket offers" }
@@ -194,8 +194,8 @@
           { "name": "type", "in": "query", "schema": { "type": "string", "enum": ["all", "products", "food"], "default": "all" } },
           { "name": "store", "in": "query", "schema": { "type": "string" } },
           { "name": "q", "in": "query", "schema": { "type": "string" } },
-          { "name": "per_page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 40 } },
-          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1 } }
+          { "name": "per_page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 25 } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 50 } }
         ],
         "responses": {
           "200": { "description": "Products currently on verified special or 3-for-2 promotion" }
@@ -223,7 +223,7 @@
           { "name": "code", "in": "path", "required": true, "schema": { "type": "string" }, "description": "8 to 14 digit EAN, UPC, or GTIN barcode" }
         ],
         "responses": {
-          "200": { "description": "Matched product payload with multi-store offers and price history (R 0.05 / lookup)" },
+          "200": { "description": "Matched product payload with multi-store offers and price history (R 0.10 / lookup)" },
           "404": { "description": "No product found for barcode (R 0.00 charged)" },
           "422": { "description": "Invalid barcode format (R 0.00 charged)" }
         }
